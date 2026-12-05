@@ -1,15 +1,17 @@
 # Petal Cabinet
 
-A PHP-hosted makeup library backed by Supabase Postgres and Supabase Storage, with editable categories, searchable shade cards, real product photos, and digital swatches.
+A static GitHub Pages makeup library backed by Supabase Auth, Postgres, and Storage, with editable categories, searchable shade cards, real product photos, and digital swatches.
 
 ## Quick start
 
 1. Create a Supabase project.
 2. Run `supabase.sql` in the Supabase SQL Editor.
-3. Copy the project URL and anon key into `supabase-config.js`.
-4. Upload the contents of this folder to the hosting account's public web directory.
+3. Create one Supabase Auth user with email `owner@petalcabinet.local`, your chosen password, and automatic email confirmation enabled.
+4. Copy the project URL, anon key, and owner email into `supabase-config.js`.
+5. Replace every `OWNER_UUID` in `seed.sql` with the Auth user's UUID, then run it in the SQL Editor.
+6. Publish this folder with GitHub Pages. The entry point is `index.html`.
 
-The PHP host is only serving the frontend shell. Supabase stores categories and shades in Postgres and stores product photos in a public Storage bucket. There is no app login or Auth dependency; use the hosting provider's privacy/password protection if the site must not be public.
+GitHub Pages serves only the static frontend. Supabase Auth handles the simple password login, Postgres stores categories and shades, and private Storage stores product photos through temporary signed URLs. Only the authenticated owner can access the data under the RLS policies.
 
 ## Upload notes
 
