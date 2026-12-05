@@ -4,8 +4,11 @@ create table if not exists public.makeup_items(id uuid primary key default gen_r
 alter table public.categories enable row level security;alter table public.makeup_items enable row level security;
 drop policy if exists "Owner can manage categories" on public.categories;
 drop policy if exists "Owner can manage makeup items" on public.makeup_items;
+drop policy if exists "Public can manage categories" on public.categories;
+drop policy if exists "Public can manage makeup items" on public.makeup_items;
 create policy "Owner can manage categories" on public.categories for all to authenticated using(auth.uid()=owner_id) with check(auth.uid()=owner_id);
 create policy "Owner can manage makeup items" on public.makeup_items for all to authenticated using(auth.uid()=owner_id) with check(auth.uid()=owner_id);
 insert into storage.buckets(id,name,public) values('makeup-photos','makeup-photos',false) on conflict(id) do update set public=false;
 drop policy if exists "Owner can manage makeup photos" on storage.objects;
+drop policy if exists "Public can manage makeup photos" on storage.objects;
 create policy "Owner can manage makeup photos" on storage.objects for all to authenticated using(bucket_id='makeup-photos' and (storage.foldername(name))[1]=(select auth.uid()::text)) with check(bucket_id='makeup-photos' and (storage.foldername(name))[1]=(select auth.uid()::text));

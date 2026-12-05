@@ -11,6 +11,8 @@ A static GitHub Pages makeup library backed by Supabase Auth, Postgres, and Stor
 5. Replace every `OWNER_UUID` in `seed.sql` with the Auth user's UUID, then run it in the SQL Editor.
 6. Publish this folder with GitHub Pages. The entry point is `index.html`.
 
+If you previously ran an older no-auth SQL script, review the existing tables before rerunning this one. This script removes the old public policies, but an old schema may need a fresh project or a small migration to add `owner_id`.
+
 GitHub Pages serves only the static frontend. Supabase Auth handles the simple password login, Postgres stores categories and shades, and private Storage stores product photos through temporary signed URLs. Only the authenticated owner can access the data under the RLS policies.
 
 ## Upload notes
